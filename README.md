@@ -39,9 +39,14 @@ Blood Analyzer, Centrifuge and Spectrophotometer open Mohammad Azlaan's DvXR bui
 - **Backend:** the build calls `http://127.0.0.1:8000/instrument/use`, so its live features only work on a machine running the DvXR backend (with its own Groq key in `backend/.env`, never committed). Before simie.io launches, host the backend and point the build at that URL.
 - **Size:** the build is about 63 MB uncompressed. Building with Brotli or Gzip plus "Decompression Fallback" makes it much smaller.
 
+## Publishing
+
+`.github/workflows/deploy.yml` publishes to GitHub Pages on every push to `main`: the landing page in `site/` at the root, and this app at `/app/`. It runs the tests first and stops if they fail. One-time setup: Settings → Pages → Source: **GitHub Actions**.
+
 ## Project structure
 
 ```
+site/                        the simie.io landing page (published at the root)
 src/
   App.tsx                    routes (/login, /signup, /app/*) + redirects from prototype URLs
   components/layout/AppShell sidebar shared by every /app page
