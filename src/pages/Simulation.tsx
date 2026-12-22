@@ -162,11 +162,27 @@ const DEVICE_NAMES: Record<string, string> = {
   "spectrophotometer": "Spectrophotometer",
 };
 
+// Devices that embed Azlaan's DvXR Unity simulation (Biomedical Instrumentation II
+// instrument-station project) instead of the generic placeholder/canvas flow.
+const DVXR_DEVICES = new Set(["blood-analyzer", "centrifuge", "spectro"]);
+
+const DvxrSimulation = ({ deviceName }: { deviceName: string }) => (
+  <div className="flex-1 notebook-grid bg-background">
+    <iframe
+      src="/dvxr/index.html"
+      title={`${deviceName} — DvXR simulation`}
+      className="w-full h-full border-0"
+      allow="autoplay; fullscreen"
+    />
+  </div>
+);
+
 const Simulation = () => {
   const navigate = useNavigate();
   const { deviceId = "patient-monitor" } = useParams();
   const deviceName = DEVICE_NAMES[deviceId] ?? "Medical Device";
   const isPatientMonitor = deviceId === "patient-monitor";
+  const isDvxrDevice = DVXR_DEVICES.has(deviceId);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -414,7 +430,8 @@ const Simulation = () => {
         </div>
       </header>
 
-      {!isPatientMonitor && <ComingSoon deviceName={deviceName} onBack={() => navigate("/simulation")} />}
+      {!isPatientMonitor && !isDvxrDevice && <ComingSoon deviceName={deviceName} onBack={() => navigate("/simulation")} />}
+      {isDvxrDevice && <DvxrSimulation deviceName={deviceName} />}
       {isPatientMonitor && (<>
 
       {/* Version tabs - open detailed modal on click */}
