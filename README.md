@@ -32,6 +32,13 @@ npm run dev          # http://localhost:8080
 - **Progress**: PLO attainment from submitted entries, using PEC's 12 PLOs (batches to 2024) or 11 PLOs (batch 2025 onwards).
 - **Community**: Discord-style servers, channels, threads, DMs, reactions, roles, pins, search and voice rooms (presence only). Synced between tabs with BroadcastChannel; `src/community/store.ts` has a transport interface for Supabase Realtime.
 
+## DvXR instrument station (Unity WebGL)
+
+Blood Analyzer, Centrifuge and Spectrophotometer open Mohammad Azlaan's DvXR build from `public/dvxr/` in a frame, with `?device=<slug>` in its URL. To update it, copy a fresh Unity `Build/` folder over `public/dvxr/Build/`.
+
+- **Backend:** the build calls `http://127.0.0.1:8000/instrument/use`, so its live features only work on a machine running the DvXR backend (with its own Groq key in `backend/.env`, never committed). Before simie.io launches, host the backend and point the build at that URL.
+- **Size:** the build is about 63 MB uncompressed. Building with Brotli or Gzip plus "Decompression Fallback" makes it much smaller.
+
 ## Project structure
 
 ```

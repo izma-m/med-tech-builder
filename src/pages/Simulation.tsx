@@ -136,6 +136,31 @@ const HOTSPOTS: Record<string, Hotspot> = {
   },
 };
 
+/**
+ * DvXR instrument station (Unity WebGL, by Mohammad Azlaan, Biomedical Instrumentation II).
+ * The build lives in public/dvxr/. The device slug is passed as ?device= so the build can
+ * open the matching instrument.
+ */
+const DvxrSimulation = ({ slug, deviceName }: { slug: string; deviceName: string }) => {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <div className="relative flex-1 min-h-0 bg-background">
+      {!loaded && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center px-6">
+          <p className="font-accent text-xl">Loading the {deviceName} station…</p>
+          <p className="text-sm text-muted-foreground max-w-sm">The first visit downloads the 3D simulation, so it can take a minute on a slow connection. After that your browser keeps it.</p>
+        </div>
+      )}
+      <iframe
+        src={`${import.meta.env.BASE_URL}dvxr/index.html?device=${encodeURIComponent(slug)}`}
+        title={`${deviceName} simulation`}
+        onLoad={() => setLoaded(true)}
+        className="absolute inset-0 h-full w-full border-0"
+        allow="autoplay; fullscreen"
+      />
+    </div>
+  );
+};
 
 const Simulation = () => {
   const navigate = useNavigate();
@@ -443,17 +468,20 @@ const Simulation = () => {
           <Button variant="ghost" size="sm" onClick={() => setShareOpen(true)} className="text-muted-foreground hover:text-primary hover:bg-accent text-xs hidden sm:flex">
             <Share2 className="h-4 w-4 mr-1" /> Share
           </Button>
-          <Button variant="ghost" size="icon" onClick={() => setIsPlaying(!isPlaying)} className="text-muted-foreground hover:bg-accent">
+          {isPatientMonitor && <>
+          <Button variant="ghost" size="icon" onClick={() => setIsPlaying(!isPlaying)} className="text-muted-foreground hover:bg-accent" aria-label={isPlaying ? "Pause" : "Play"}>
             {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
           </Button>
-          <Button variant="ghost" size="icon" className="text-muted-foreground hover:bg-accent"
+          <Button variant="ghost" size="icon" className="text-muted-foreground hover:bg-accent" aria-label="Reset"
             onClick={() => { setScenario("normal"); setHr([72]); setRr([16]); setSpo2([98]); setSbp([120]); setNoise([6]); }}>
             <RotateCcw className="h-4 w-4" />
           </Button>
+          </>}
         </div>
       </header>
 
-      {!isPatientMonitor && <ComingSoon deviceName={deviceName} onBack={() => navigate("/app/simulations")} />}
+      {device?.embed === "dvxr" && <DvxrSimulation slug={device.slug} deviceName={deviceName} />}
+      {!isPatientMonitor && !device?.embed && <ComingSoon deviceName={deviceName} onBack={() => navigate("/app/simulations")} />}
       {isPatientMonitor && (<>
 
       {/* Version tabs - open detailed modal on click */}

@@ -21,6 +21,8 @@ export interface Device {
   category: DeviceCategoryId;
   /** true when a working simulation exists; others show the "on the bench" screen */
   available: boolean;
+  /** runs an embedded WebGL build instead of the built-in simulation */
+  embed?: "dvxr";
   /** old URLs from the prototype that should still resolve to this device */
   aliases?: string[];
 }
@@ -62,9 +64,9 @@ export const DEVICES: Device[] = [
   { slug: "smart-prosthetics", name: "Smart Prosthetics", desc: "EMG-driven actuation", category: "rehabilitation", available: false, aliases: ["prosthetics"] },
   { slug: "gait-analyzer", name: "Gait Analyzer", desc: "Motion + force sensing", category: "rehabilitation", available: false, aliases: ["gait"] },
 
-  { slug: "blood-analyzer", name: "Blood Analyzer", desc: "CBC & chemistry panels", category: "laboratory", available: false },
-  { slug: "centrifuge", name: "Centrifuge", desc: "Sample separation", category: "laboratory", available: false },
-  { slug: "spectrophotometer", name: "Spectrophotometer", desc: "Absorbance measurement", category: "laboratory", available: false, aliases: ["spectro"] },
+  { slug: "blood-analyzer", name: "Blood Analyzer", desc: "CBC & chemistry panels", category: "laboratory", available: true, embed: "dvxr" },
+  { slug: "centrifuge", name: "Centrifuge", desc: "Sample separation", category: "laboratory", available: true, embed: "dvxr" },
+  { slug: "spectrophotometer", name: "Spectrophotometer", desc: "Absorbance measurement", category: "laboratory", available: true, embed: "dvxr", aliases: ["spectro"] },
 ];
 
 const bySlug = new Map<string, Device>();
