@@ -24,3 +24,4 @@ dist-ssr
 *.sw?
 dist-demo
 dist-site
+_site

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>simie — Engineering without boundaries</title>
+<meta name="description" content="simie is a virtual lab notebook for biomedical engineering students: simulate devices, build circuits and log every session.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="top">
+  <a class="brand" href="#hero"><img src="assets/logo.png" alt="" width="38" height="38"><span>simie</span></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#offers">3D Models</a><a href="#content">Learning Documents</a><a href="#project">Mentorship Program</a><a href="#signup">Connect</a><a href="#contribute">Contribute</a>
+  </nav>
+  <a class="btn cta" href="#signup">Sign up</a>
+  <button id="menu" aria-label="Menu" aria-expanded="false"><i></i></button>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-copy">
+    <h1>Engineering without boundaries.</h1>
+    <p>simie is a virtual lab notebook for biomedical engineering students. Simulate a device, build its circuit and log the session as a proper lab entry, one device at a time.</p>
+    <a class="btn cta big" href="#signup">Sign up</a>
+    <a class="ghost" href="app/index.html">Try the simulator</a>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <figure class="pc p1" data-d="1"><img src="assets/portrait.jpg" alt=""><figcaption>the builder</figcaption></figure>
+    <figure class="pc p2" data-d="2"><svg viewBox="0 0 120 90"><path class="wire" d="M8 60H34L44 30L60 70L72 40H112"/><circle cx="8" cy="60" r="4"/><circle cx="112" cy="40" r="4"/></svg><figcaption>signal, traced</figcaption></figure>
+    <figure class="pc p3" data-d="3"><svg viewBox="0 0 120 90"><path d="M60 78C60 78 22 56 22 32C22 20 31 14 40 14C50 14 60 24 60 24C60 24 70 14 80 14C89 14 98 20 98 32C98 56 60 78 60 78Z"/><path class="wire" d="M30 46H48L56 34L66 56L72 46H90"/></svg><figcaption>care, wired</figcaption></figure>
+    <figure class="pc p4" data-d="2"><svg viewBox="0 0 120 90"><path d="M60 80V40M60 52C48 52 40 44 38 30C52 30 60 38 60 52ZM60 62C72 62 80 54 82 40C68 40 60 48 60 62Z"/></svg><figcaption>grows with you</figcaption></figure>
+  </div>
+</section>
+
+<section class="proof" id="proof">
+  <h2>We asked 66 biomedical students and engineers how they learn equipment.</h2>
+  <p class="lead">Most are in Pakistan, with answers from 8 countries.</p>
+  <div class="stats">
+    <div class="stat s1"><b data-n="79">0</b><span>say biomedical education lacks hands-on exposure</span></div>
+    <div class="stat s2"><b data-n="76">0</b><span>would use a unified simulation platform</span></div>
+    <div class="stat s3"><b data-n="52">0</b><span>were never allowed to fully take a device apart and rebuild it</span></div>
+    <div class="stat s4"><b data-n="58">0</b><span>volunteered to beta test</span></div>
+  </div>
+  <p class="note">Percent of 66 survey responses. Top blockers: lack of equipment (47%) and lack of guidance (45%).</p>
+</section>
+
+<section class="about" id="about">
+  <figure class="portrait tilt"><img src="assets/portrait.jpg" alt="Illustrated portrait of Izma, founder of simie" loading="lazy"></figure>
+  <div>
+    <h2>Built by a student who got tired of learning from diagrams.</h2>
+    <p>Izma Mohammad is a biomedical engineering student in Karachi. Real devices are costly and often off-limits, so she started simie: a place where you can open the machine, see the circuit, break it safely and ask someone why.</p>
+    <p>Nothing here is a lecture. It's a notebook you work in, with people who are working in theirs.</p>
+  </div>
+</section>
+
+<section class="offers" id="offers">
+  <h2>One device at a time, three ways in.</h2>
+  <article class="of o1"><h3>Open the device</h3><p>Explore a patient monitor through five lenses: theory, technical, circuit and PCB, troubleshooting and clinical use.</p></article>
+  <article class="of o2"><h3>Break it, safely</h3><p>Inject sensor lead-off, amplifier saturation, filter ringing or display flicker, follow the fix steps, then resolve it.</p></article>
+  <article class="of o3"><h3>Log it, own it</h3><p>Every session becomes a lab entry, and your self-assessment shows progress against program learning outcomes.</p></article>
+</section>
+
+<section class="project" id="project">
+  <div class="pcopy">
+    <h2>Build your first biomedical circuit with a mentor beside you.</h2>
+    <p>Join a mentored project: a small real build, guided from first sketch to working simulation.</p>
+    <form id="form" class="form" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <button class="btn cta big" type="submit">Sign up</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+  <figure class="mock tilt" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="mk"><b>Mentored project</b><small>Week 1 of your build</small>
+      <ul><li class="done">Sketch the block diagram</li><li class="done">Pick your sensor</li><li>Simulate the front end</li><li>Review with your mentor</li></ul></div>
+  </figure>
+  <span id="signup"></span>
+</section>
+
+<section class="content" id="content">
+  <h2>Start with these.</h2>
+  <article class="card c1"><div class="v v1"><svg viewBox="0 0 160 90"><path class="wire" d="M10 70H50V30H90V60H150"/><rect x="42" y="22" width="16" height="16"/><circle cx="90" cy="45" r="8"/></svg></div><h3>Circuit builder</h3><p>Drag 16 parts onto the board, or load an ECG amplifier, SpO₂ transimpedance amp or Sallen-Key filter and tune it live.</p></article>
+  <article class="card c2"><div class="v v2" id="steps"><span class="on">1</span><span>2</span><span>3</span></div><h3>Guided simulation training</h3><p>Watch ECG, respiration, pleth, CO₂ and blood pressure traces, then switch to V-tach, apnea or hypoxia.</p></article>
+  <article class="card c3"><div class="v v3"><i></i><i></i><i></i></div><h3>Lab notebook</h3><p>Write entries in the standard 12-section format, self-assess, submit and watch your progress grow.</p></article>
+  <a class="ghost live" href="app/index.html">Open the simulator</a>
+</section>
+
+<section class="contribute" id="contribute">
+  <h2>Have a device, a lesson or a fix to share?</h2>
+  <a class="btn" href="mailto:stemie.edu@gmail.com?subject=Contribute%20to%20simie">Contribute</a>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="#hero"><img src="assets/logo.png" alt="" width="38" height="38"><span>simie</span></a>
+  <p>Engineering without boundaries.</p>
+  <a href="mailto:stemie.edu@gmail.com">stemie.edu@gmail.com</a>
+  <small>© 2026 simie · simie.io</small>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
