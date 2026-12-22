@@ -2,66 +2,130 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  simie — matches simie.io
+  beige #F3EEE2 · sage-l #E8EEE1 · sage #5B7563 · deep #3B5142 · rich #28382C
+  olive #8B9480 · ink #2B2A24 · soft #5A5A50
+  Fraunces (headings) + Manrope (text)
+*/
+
 @layer base {
   :root {
-    /* Notebook aesthetic — sage + grayish brown on off-white */
-    --background: 40 20% 97%;            /* off-white paper */
-    --foreground: 30 10% 25%;            /* grayish brown text */
+    --background: 42 41% 92%;            /* beige */
+    --foreground: 51 9% 15%;             /* ink */
 
-    --card: 0 0% 100%;                   /* clean white card */
-    --card-foreground: 30 10% 25%;
-
+    --card: 0 0% 100%;
+    --card-foreground: 51 9% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 30 10% 25%;
+    --popover-foreground: 51 9% 15%;
 
-    --primary: 165 35% 45%;              /* sage / turquoise */
+    --primary: 135 17% 19%;              /* rich: filled buttons, active pills */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 140 30% 85%;            /* light green */
-    --secondary-foreground: 30 10% 25%;
+    --secondary: 88 28% 91%;             /* sage-l */
+    --secondary-foreground: 139 16% 27%; /* deep */
 
-    --muted: 40 15% 93%;                 /* warm light gray */
-    --muted-foreground: 30 8% 50%;       /* muted grayish brown */
+    --muted: 43 34% 88%;                 /* deeper beige */
+    --muted-foreground: 60 6% 33%;       /* soft */
 
-    --accent: 165 30% 92%;               /* very light sage tint */
-    --accent-foreground: 165 35% 30%;
+    --accent: 88 28% 91%;                /* sage-l */
+    --accent-foreground: 139 16% 27%;    /* deep */
 
-    --destructive: 5 55% 55%;
+    --destructive: 20 44% 42%;           /* clay */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 30 12% 82%;                /* grayish-brown border */
-    --input: 30 12% 82%;
-    --ring: 165 35% 45%;
+    --border: 42 25% 82%;
+    --input: 42 25% 82%;
+    --ring: 139 16% 27%;
 
-    --radius: 0.5rem;
+    --radius: 0.875rem;
 
-    --sidebar-background: 40 18% 95%;
-    --sidebar-foreground: 30 10% 30%;
-    --sidebar-primary: 165 35% 45%;
+    --sidebar-background: 88 28% 91%;
+    --sidebar-foreground: 60 6% 33%;
+    --sidebar-primary: 135 17% 19%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 165 30% 92%;
-    --sidebar-accent-foreground: 165 35% 30%;
-    --sidebar-border: 30 12% 85%;
-    --sidebar-ring: 165 35% 45%;
+    --sidebar-accent: 0 0% 100%;
+    --sidebar-accent-foreground: 135 17% 19%;
+    --sidebar-border: 88 18% 84%;
+    --sidebar-ring: 139 16% 27%;
 
-    /* Custom notebook tokens */
-    --sage: 165 35% 45%;
-    --sage-light: 140 30% 85%;
-    --sage-tint: 165 30% 92%;
-    --ink: 30 10% 25%;
-    --ink-muted: 30 8% 50%;
-    --paper: 40 20% 97%;
-    --grid-line: 30 12% 88%;
-    --grid-line-strong: 30 15% 80%;
+    /* simie palette */
+    --sage: 138 12% 41%;
+    --sage-light: 88 28% 91%;
+    --sage-tint: 88 28% 91%;
+    --deep: 139 16% 27%;
+    --rich: 135 17% 19%;
+    --olive: 87 9% 54%;
+    --clay: 20 44% 42%;
+    --clay-tint: 21 59% 88%;
+    --blue: 210 29% 43%;
+    --blue-tint: 208 30% 92%;
+    --ink: 51 9% 15%;
+    --ink-muted: 60 6% 33%;
+    --paper: 42 41% 92%;
+    --grid-line: 42 25% 82%;
+    --grid-dot: 88 12% 78%;
+    --graph-minor: 88 22% 92%;
+    --graph-major: 88 16% 84%;
+    --grid-line-strong: 88 16% 84%;
+    --shadow: 0 20px 44px -24px rgba(40, 56, 44, 0.35);
 
-    /* Semantic alarm + trace colors */
-    --warning: 12 70% 55%;
+    --warning: 20 44% 42%;
     --warning-foreground: 0 0% 100%;
-    --trace-ecg: 150 50% 40%;
-    --trace-resp: 45 70% 50%;
-    --trace-pleth: 185 55% 50%;
-    --trace-co2: 280 35% 55%;
-    --trace-ibp: 5 65% 55%;
+    --trace-ecg: 146 35% 36%;
+    --trace-resp: 43 59% 45%;
+    --trace-pleth: 185 41% 42%;
+    --trace-co2: 273 23% 48%;
+    --trace-ibp: 8 43% 51%;
+  }
+
+  .dark {
+    --background: 135 12% 13%;
+    --foreground: 43 32% 89%;
+    --card: 132 12% 17%;
+    --card-foreground: 43 32% 89%;
+    --popover: 132 12% 17%;
+    --popover-foreground: 43 32% 89%;
+    --primary: 134 15% 67%;
+    --primary-foreground: 135 12% 11%;
+    --secondary: 135 11% 21%;
+    --secondary-foreground: 134 20% 80%;
+    --muted: 135 11% 20%;
+    --muted-foreground: 80 8% 65%;
+    --accent: 135 11% 21%;
+    --accent-foreground: 134 20% 82%;
+    --destructive: 20 50% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 130 9% 25%;
+    --input: 130 9% 25%;
+    --ring: 134 15% 67%;
+    --sidebar-background: 135 12% 11%;
+    --sidebar-foreground: 80 8% 70%;
+    --sidebar-primary: 134 15% 67%;
+    --sidebar-primary-foreground: 135 12% 11%;
+    --sidebar-accent: 135 11% 21%;
+    --sidebar-accent-foreground: 43 32% 89%;
+    --sidebar-border: 130 9% 22%;
+    --sidebar-ring: 134 15% 67%;
+    --sage: 134 15% 67%;
+    --sage-light: 135 11% 21%;
+    --sage-tint: 135 11% 21%;
+    --deep: 134 20% 80%;
+    --rich: 43 32% 89%;
+    --olive: 80 8% 60%;
+    --clay: 20 50% 62%;
+    --clay-tint: 20 25% 24%;
+    --blue: 208 35% 70%;
+    --blue-tint: 210 18% 24%;
+    --ink: 43 32% 89%;
+    --ink-muted: 80 8% 65%;
+    --paper: 135 12% 13%;
+    --grid-line: 130 9% 24%;
+    --grid-dot: 130 9% 28%;
+    --graph-minor: 132 10% 20%;
+    --graph-major: 132 10% 26%;
+    --grid-line-strong: 132 10% 26%;
+    --shadow: 0 20px 44px -24px rgba(0, 0, 0, 0.6);
   }
 }
 
@@ -72,78 +136,121 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Calibri', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
   }
 
-  /* Scientific / equation accent font */
   .font-accent,
   .accent-italic {
-    font-family: 'Cambria Math', 'Cambria', 'STIX Two Math', Georgia, serif;
-    font-style: italic;
+    font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+    font-style: normal;
+    font-weight: 450;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
     font-weight: 400;
-    letter-spacing: 0.01em;
+    color: hsl(var(--rich));
+    line-height: 1.15;
+    font-variation-settings: "opsz" 72;
+  }
+
+  h4 {
+    font-weight: 600;
   }
 
   code, .font-mono {
-    font-family: 'Consolas', 'JetBrains Mono', ui-monospace, monospace;
+    font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
   }
 
-  h1, h2, h3, h4 {
-    font-weight: 500;
-    letter-spacing: -0.005em;
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 }
 
 @layer utilities {
-  /* Subtle notebook grid — global background */
+  /* Page background (kept as a class name so every page follows the theme) */
   .notebook-grid {
     background-color: hsl(var(--paper));
-    background-image:
-      linear-gradient(hsl(var(--grid-line) / 0.55) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--grid-line) / 0.55) 1px, transparent 1px);
-    background-size: 28px 28px;
-    background-position: -1px -1px;
   }
 
-  /* Stronger grid for circuit/lab workspaces */
+  /* Schematic paper: white sheet with a soft sage grid */
   .graph-paper {
     background-color: hsl(var(--card));
     background-image:
-      linear-gradient(hsl(var(--grid-line-strong) / 0.7) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--grid-line-strong) / 0.7) 1px, transparent 1px),
-      linear-gradient(hsl(var(--grid-line) / 0.5) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--grid-line) / 0.5) 1px, transparent 1px);
+      linear-gradient(hsl(var(--graph-major)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--graph-major)) 1px, transparent 1px),
+      linear-gradient(hsl(var(--graph-minor)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--graph-minor)) 1px, transparent 1px);
     background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
     background-position: -1px -1px;
   }
 
-  /* Lined paper (ruled notebook) */
+  /* Ruled notebook paper with a sage margin line — notebook entries */
   .ruled-paper {
     background-color: hsl(var(--card));
-    background-image: linear-gradient(hsl(var(--grid-line) / 0.6) 1px, transparent 1px);
-    background-size: 100% 28px;
+    background-image:
+      linear-gradient(90deg, transparent 47px, hsl(var(--sage) / 0.45) 47px, hsl(var(--sage) / 0.45) 48px, transparent 48px),
+      linear-gradient(hsl(var(--grid-line)) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 28px;
   }
 
-  /* Underlined input style (notebook field) */
   .field-underline {
     @apply bg-transparent border-0 border-b border-border rounded-none px-0
-           focus-visible:ring-0 focus-visible:border-primary transition-colors;
+           focus-visible:ring-0 focus-visible:border-secondary-foreground transition-colors;
   }
 
-  /* Soft card — flat, thin border */
+  /* White card, large radius, soft sage shadow (simie.io .panel) */
   .paper-card {
-    @apply bg-card border border-border rounded-md;
+    @apply bg-card rounded-[20px];
+    box-shadow: var(--shadow);
   }
 
-  /* Hover tint */
   .hover-tint {
     @apply transition-colors hover:bg-accent;
   }
+
+  /* Kept for compatibility; simie.io has no tape, so it only positions */
+  :where(.washi) {
+    position: relative;
+  }
+  .washi-blue {}
+
+  .meta-field {
+    @apply inline-flex items-baseline gap-2 text-xs text-muted-foreground;
+  }
+  .meta-field > span:last-child {
+    @apply inline-block min-w-[5.5rem] border-b border-border pb-0.5 text-foreground font-mono;
+  }
+
+  .index-tab {}
+
+  .shadow-soft {
+    box-shadow: var(--shadow);
+  }
+
+  .lift {
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .lift:hover {
+    transform: translateY(-6px);
+  }
 }
 
-/* Soft, calm animations only */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @keyframes fade-in {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 

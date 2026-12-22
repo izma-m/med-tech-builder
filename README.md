@@ -1,368 +1,72 @@
-# sim-ie
+# simie
 
-Design a modern, minimal, and highly intuitive web app wireframe for a Biomedical Engineering Visual Simulation Platform called “ClinSim”.
+A virtual lab notebook for BE Biomedical Engineering students: simulate medical devices, build circuits, log every session in a PEC-OBE lab-entry format, and watch your PLO progress grow.
 
-The goal of this app is NOT just to teach theory, but to help students learn how biomedical machines work, including:
+> Status: v0.2 front end. Notebook and community data are saved in the browser (localStorage) until the Supabase backend is added. The live site is the static simie.io site, with this app built into its `app/` folder.
 
- Understanding signals (ECG, EEG, etc.)
+## Run it
 
- Building systems (circuits + sensors)
-
- Simulating real-world medical devices
-
-The design should feel:
-
- Clean and futuristic (similar to medical UI dashboards)
-
- Slightly dark-themed (black/charcoal background with neon accents like green/blue ECG tones)
-
- Minimal but interactive (not cluttered)
-
- Built for students (Gen Z-friendly but professional)
-
-🧩 1. AUTH FLOW
-
-🔐 Sign Up Page
-
- Simple, centered card UI
-
- Fields:
-
- Full Name
-
- Email
-
- Password
-
- CTA: “Create Account”
-
- Secondary option: “Already have an account? Login”
-
- Optional: Google sign-in
-
- Visual: subtle animated waveform (ECG/EEG style) in background
-
-🔑 Login Page
-
- Email + Password
-
- “Forgot Password?”
-
- CTA: Login
-
- Clean, distraction-free
-
- Same visual identity as signup
-
-🏠 2. MAIN DASHBOARD (HOME PAGE)
-
-This is the most important page.
-
-Layout:
-
- Left Sidebar Navigation
-
- Top Bar (Search + Profile)
-
- Main Content Area
-
-📌 Sidebar Navigation:
-
- Home
-
- Simulations
-
- Circuit Builder
-
- My Progress
-
- Saved Projects
-
- Settings
-
-🔝 Top Bar:
-
- Search simulations (e.g. “ECG”, “MRI”)
-
- Profile icon
-
- Notifications (optional)
-
-🧠 Main Section:
-
-🔹 Welcome Section
-
- “Welcome back, [Name]”
-
- Subtitle: “Continue building biomedical systems”
-
-🔹 Categories of Simulations (Grid Layout)
-
-Each category is a clickable card:
-
-Bio-Signals
-
- ECG
-
- EEG
-
- EMG
-
-Medical Devices
-
- Patient Monitor
-
- Ventilator
-
- Infusion Pump
-
-Imaging Systems
-
- X-Ray
-
- CT Scan
-
- MRI
-
-Circuit-Based Systems
-
- Amplifiers
-
- Filters
-
- Sensor circuits
-
-Each card should:
-
- Have icon/visual
-
- Short description
-
- “Explore” button
-
-🔹 Continue Learning Section
-
- Recently opened simulations
-
- Resume buttons
-
-🔹 Featured Simulation
-
- Highlight:
-“Build an ECG Machine from Scratch”
-
- CTA: Start Simulation
-
-🧪 3. SIMULATION PAGE (CORE EXPERIENCE)
-
-This is the HEART of the app.
-
-Layout:
-
-Split screen:
-
-LEFT PANEL → Controls
-
- Parameters (sliders, toggles)
-
- Heart Rate
-
- Blood Pressure
-
- Noise Level
-
- Simulation states:
-
- Normal
-
- Arrhythmia
-
- Fault Mode
-
-CENTER → VISUAL OUTPUT
-
- Real-time waveform display
-
- Animated graphs (ECG/EEG etc.)
-
- Clean black background with glowing lines
-
-RIGHT PANEL → SYSTEM BREAKDOWN
-
- Blocks showing:
-
- Sensor
-
- Amplifier
-
- Filter
-
- Output
-
- Each block clickable → opens explanation
-
-BOTTOM PANEL → LEARNING MODE
-
-Tabs:
-
- “Concept”
-
- “Circuit”
-
- “Code (Arduino-style)”
-
- “Real-Life Application”
-
-🔌 4. CIRCUIT BUILDER PAGE
-
-Drag-and-drop interface (VERY IMPORTANT)
-
-Features:
-
- Components panel:
-
- Resistors
-
- Capacitors
-
- Op-Amps
-
- Sensors
-
- Workspace grid
-
- Drag wires between components
-
- Simulate output
-
-Goal:
-
-Students build systems like:
-
- ECG amplifier circuit
-
- Signal filtering chain
-
-📊 5. MY PROGRESS PAGE
-
- Completed simulations
-
- Skill progress bars:
-
- Signal Understanding
-
- Circuit Design
-
- System Thinking
-
- Achievements / badges
-
-💾 6. SAVED PROJECTS
-
- Saved simulations
-
- Custom-built circuits
-
- Editable + Resume option
-
-⚙️ 7. SETTINGS PAGE
-
- Profile settings
-
- Dark/light toggle (default dark)
-
- Learning preferences
-
-🎨 DESIGN SYSTEM
-
-Colors:
-
- Background: Black / Dark Gray
-
- Accent:
-
- Neon Green (ECG)
-
- Electric Blue
-
- Text: White / Light gray
-
-Typography:
-
- Clean sans-serif (modern)
-
- Slightly tech/medical feel
-
-UI Style:
-
- Rounded cards
-
- Soft glow effects
-
- Minimal borders
-
- Smooth transitions
-
-🧠 IMPORTANT DESIGN PHILOSOPHY
-
-This is NOT a generic learning app.
-
-This app must:
-
- Feel like a biomedical lab + simulator
-
- Help users think like engineers:
-→ Input → Processing → Output
-
- Emphasize:
-
- Systems
-
- Circuits
-
- Real-world machines
-
-⭐ BONUS FEATURES (if possible)
-
- “Fault Injection Mode” (simulate device errors)
-
- “Guided Build Mode” (step-by-step machine creation)
-
- Multiplayer lab (future concept)
-
-💡 Extra Tip (for YOU)
-
-After generating this, your next step should be:
-
- Export layout ideas
-
- Recreate in FlutterFlow
-
- Then connect:
-
- Simulation logic (JS / Python backend)
-
- UI animations (charts, canvas)
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://med-tech-builder.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/5d014992-e8c0-463a-bf82-a6cef6112009).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js 18 or newer.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm install
+npm run dev          # http://localhost:8080
 ```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server with hot reload |
+| `npm run build` | Production build into `dist/` |
+| `npm run build:site` | Build for simie.io into `dist-site/` (hash URLs, relative paths). Copy it into the site's `app/` folder. |
+| `npm run build:demo` | Self-contained demo into `dist-demo/` (in-page routing, sample data, 30 s notebook prompt). Opens from any static host. |
+| `npm run preview` | Serves the last production build |
+| `npm test` | Unit tests (Vitest) |
+| `npm run lint` | ESLint |
+
+## What works today
+
+- **Simulations**: six device categories in a bento with photo slideshows. Patient Monitor runs with five live traces, clinical scenarios, learning lenses and a fault sandbox. Other devices show an "on the bench" page until their simulations arrive.
+- **Circuit builder**: real SPICE (ngspice compiled to WebAssembly, in a Web Worker). 40+ parts with datasheet models (resistors to op-amps, BJTs, MOSFETs, JFETs, an instrumentation amplifier), biosignal sources and a patient body model. Live DC values and current flow on the schematic, oscilloscope, Bode plot, DC sweep, netlist export, part-rating checks and IEC 60601-1 patient leakage checks. 17 lab circuits grouped by HEC course.
+- **Notebook**: standard lab entry (header, optional CLO, readings, 12 sections, 0–4 self-assessment rubric), autosave, submit and versioning, private/link/community/public visibility.
+- **"Log this session?"**: offered when you leave a simulation after 2 minutes or after your first circuit simulation, with readings and steps pre-filled.
+- **Progress**: PLO attainment from submitted entries, using PEC's 12 PLOs (batches to 2024) or 11 PLOs (batch 2025 onwards).
+- **Community**: Discord-style servers, channels, threads, DMs, reactions, roles, pins, search and voice rooms (presence only). Synced between tabs with BroadcastChannel; `src/community/store.ts` has a transport interface for Supabase Realtime.
+
+## DvXR instrument station (Unity WebGL)
+
+Blood Analyzer, Centrifuge and Spectrophotometer open Mohammad Azlaan's DvXR build from `public/dvxr/` in a frame, with `?device=<slug>` in its URL. To update it, copy a fresh Unity `Build/` folder over `public/dvxr/Build/`.
+
+- **Backend:** the build calls `http://127.0.0.1:8000/instrument/use`, so its live features only work on a machine running the DvXR backend (with its own Groq key in `backend/.env`, never committed). Before simie.io launches, host the backend and point the build at that URL.
+- **Size:** the build is about 63 MB uncompressed. Building with Brotli or Gzip plus "Decompression Fallback" makes it much smaller.
+
+## Project structure
+
+```
+src/
+  App.tsx                    routes (/login, /signup, /app/*) + redirects from prototype URLs
+  components/layout/AppShell sidebar shared by every /app page
+  data/devices.ts            the one list of devices and categories
+  data/plos.ts               PEC PLO sets A (12) and B (11) and conversion between them
+  notebook/model.ts          entry structure, sections, rubric, scoring, attainment
+  notebook/store.ts          storage layer (localStorage now, Supabase later: change only this file)
+  notebook/useNotebookSession.tsx  the "Log this session?" prompt
+  lib/settings.ts            student profile and preferences
+  pages/                     one file per screen; pages/notebook/ for the notebook
+  demo/                      sample data and banner for the demo build
+  circuit/                   SPICE engine: part library, models, netlister, worker, checks, lab circuits
+  pages/circuit/             circuit builder screens
+  community/                 community data: types, reducer + transport, seed, markdown
+  pages/community/           community screens
+  index.css                  design tokens
+```
+
+## Design
+
+Matches simie.io: beige `#F3EEE2`, sage `#5B7563`, deep green ink, clay accent. Headings in Fraunces, body in Manrope, numbers in JetBrains Mono (self-hosted through Fontsource). Dark theme in Settings.
+
+## Roadmap
+
+1. Supabase: accounts (email + Google), notebook and profiles in Postgres with row-level security, file storage.
+2. Public landing page and `/devices/:slug` pages pre-rendered for search engines and AI search.
+3. Unity WebGL simulations embedded with react-unity-webgl, sending readings into the notebook.
+4. Deploy to GitHub Pages from GitHub Actions.

@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { NotebookPen } from "lucide-react";
+import { findDevice } from "@/data/devices";
+import { useNotebookSession } from "@/notebook/useNotebookSession";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft, Play, Pause, RotateCcw, MessageSquare, Share2, AlertTriangle, X, Copy, Check, Eye, Pencil, ArrowRight,
 } from "lucide-react";
@@ -133,42 +136,41 @@ const HOTSPOTS: Record<string, Hotspot> = {
   },
 };
 
-const DEVICE_NAMES: Record<string, string> = {
-  "patient-monitor": "Patient Monitor",
-  "ecg-machine": "ECG Machine",
-  "eeg-system": "EEG System",
-  "ultrasound": "Ultrasound",
-  "mri": "MRI Scanner",
-  "pulse-oximeter": "Pulse Oximeter",
-  "holter": "Holter Recorder",
-  "infusion-pump": "Infusion Pump",
-  "defibrillator": "Defibrillator",
-  "esu": "Electrosurgical Unit",
-  "electrosurgical": "Electrosurgical Unit",
-  "ventilator": "Ventilator",
-  "anesthesia": "Anesthesia Machine",
-  "anesthesia-machine": "Anesthesia Machine",
-  "ecmo": "ECMO Console",
-  "ecmo-console": "ECMO Console",
-  "tens": "TENS Unit",
-  "tens-unit": "TENS Unit",
-  "prosthetics": "Smart Prosthetics",
-  "smart-prosthetics": "Smart Prosthetics",
-  "gait": "Gait Analyzer",
-  "gait-analyzer": "Gait Analyzer",
-  "blood-analyzer": "Blood Analyzer",
-  "centrifuge": "Centrifuge",
-  "spectro": "Spectrophotometer",
-  "spectrophotometer": "Spectrophotometer",
+/**
+ * DvXR instrument station (Unity WebGL, by Mohammad Azlaan, Biomedical Instrumentation II).
+ * The build lives in public/dvxr/. The device slug is passed as ?device= so the build can
+ * open the matching instrument.
+ */
+const DvxrSimulation = ({ slug, deviceName }: { slug: string; deviceName: string }) => {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <div className="relative flex-1 min-h-0 bg-background">
+      {!loaded && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center px-6">
+          <p className="font-accent text-xl">Loading the {deviceName} station…</p>
+          <p className="text-sm text-muted-foreground max-w-sm">The first visit downloads the 3D simulation, so it can take a minute on a slow connection. After that your browser keeps it.</p>
+        </div>
+      )}
+      <iframe
+        src={`${import.meta.env.BASE_URL}dvxr/index.html?device=${encodeURIComponent(slug)}`}
+        title={`${deviceName} simulation`}
+        onLoad={() => setLoaded(true)}
+        className="absolute inset-0 h-full w-full border-0"
+        allow="autoplay; fullscreen"
+      />
+    </div>
+  );
 };
 
 const Simulation = () => {
   const navigate = useNavigate();
   const { deviceId = "patient-monitor" } = useParams();
-  const deviceName = DEVICE_NAMES[deviceId] ?? "Medical Device";
-  const isPatientMonitor = deviceId === "patient-monitor";
+  const device = findDevice(deviceId);
+  const deviceName = device?.name ?? "Medical Device";
+  const isPatientMonitor = device?.slug === "patient-monitor";
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const sessionStart = useRef(Date.now());
   const [isPlaying, setIsPlaying] = useState(true);
   const [versionModal, setVersionModal] = useState<Version | null>(null);
   const [scenario, setScenario] = useState<Scenario>("normal");
@@ -187,7 +189,7 @@ const Simulation = () => {
 
   const shareUrl = useMemo(() => {
     if (typeof window === "undefined") return "";
-    const base = `${window.location.origin}/simulation/${deviceId}`;
+    const base = `${window.location.origin}/app/simulations/${deviceId}`;
     return shareMode === "edit" ? `${base}?mode=edit&token=collab-${deviceId}-7a3f` : `${base}?mode=view`;
   }, [deviceId, shareMode]);
 
@@ -377,14 +379,73 @@ const Simulation = () => {
     };
   }, [isPlaying, scenario, hr, rr, spo2, sbp, noise, dispHR, dispRR, dispSpO2, dispSBP, dispDBP, dispCO2]);
 
+  // ---- Notebook: remember what the student did so the entry can be pre-filled ----
+  const actions = useRef<string[]>([]);
+  const scenariosRun = useRef<Set<Scenario>>(new Set(["normal"]));
+  useEffect(() => {
+    scenariosRun.current.add(scenario);
+    if (scenario !== "normal" || actions.current.length) {
+      actions.current.push(`Switched the monitor to the ${SCENARIOS.find((x) => x.id === scenario)?.label} scenario.`);
+    }
+  }, [scenario]);
+  useEffect(() => {
+    if (serviceFault) {
+      actions.current.push(`Injected the "${serviceFault}" fault in the troubleshooting sandbox and followed the repair steps.`);
+    }
+  }, [serviceFault]);
+
+  const { prompt: notebookPrompt, openPrompt } = useNotebookSession({
+    minSeconds: 120,
+    worthLogging: isPatientMonitor ? undefined : false,
+    build: () => {
+      const runs = [...scenariosRun.current].map((id) => SCENARIOS.find((x) => x.id === id)?.label ?? id);
+      const minutes = Math.max(1, Math.round((Date.now() - sessionStart.current) / 60000));
+      const steps = [
+        `Opened the ${deviceName} simulation in simie.`,
+        ...(hr[0] !== 72 ? [`Set heart rate to ${hr[0]} bpm.`] : []),
+        ...(rr[0] !== 16 ? [`Set respiratory rate to ${rr[0]} /min.`] : []),
+        ...(spo2[0] !== 98 ? [`Set SpO₂ to ${spo2[0]} %.`] : []),
+        ...(sbp[0] !== 120 ? [`Set systolic pressure to ${sbp[0]} mmHg.`] : []),
+        ...(noise[0] !== 6 ? [`Set signal noise to ${noise[0]} %.`] : []),
+        ...actions.current,
+      ];
+      return {
+        title: `${deviceName}: ${runs.join(", ")}`,
+        source: {
+          kind: "simulation",
+          ref: device?.slug ?? deviceId,
+          name: deviceName,
+          summary: `Ran the ${runs.join(", ")} scenario${runs.length > 1 ? "s" : ""} for about ${minutes} min.`,
+          durationSec: Math.round((Date.now() - sessionStart.current) / 1000),
+        },
+        readings: [
+          { label: "Heart rate", value: String(dispHR), unit: "bpm" },
+          { label: "Respiratory rate", value: String(dispRR), unit: "/min" },
+          { label: "SpO₂", value: String(dispSpO2), unit: "%" },
+          { label: "Blood pressure", value: `${dispSBP}/${dispDBP}`, unit: "mmHg" },
+          { label: "EtCO₂", value: String(dispCO2), unit: "mmHg" },
+          { label: "Signal noise", value: String(noise[0]), unit: "%" },
+        ],
+        sections: {
+          objective: "",
+          apparatus: `simie ${deviceName} simulation: five-channel display (ECG, respiration, SpO₂ plethysmograph, capnography, invasive blood pressure).`,
+          theory: "",
+          procedure: `Draft from your session; rewrite it in your own words:\n${steps.map((x, i) => `${i + 1}. ${x}`).join("\n")}`,
+          observations: `Scenarios run: ${runs.join(", ")}. Final display: HR ${dispHR} bpm, SpO₂ ${dispSpO2} %, RR ${dispRR} /min, BP ${dispSBP}/${dispDBP} mmHg, EtCO₂ ${dispCO2} mmHg.`,
+          calculations: "", results: "", discussion: "", safety: "", application: "", conclusion: "", references: "",
+        },
+      };
+    },
+  });
+
   const apneaAlarm = scenario === "apnea";
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-full bg-background flex flex-col">
       {/* Header */}
       <header className="h-14 border-b border-border bg-card flex items-center justify-between px-4 shrink-0">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={() => navigate("/simulation")} className="text-muted-foreground hover:text-foreground hover:bg-accent">
+          <Button variant="ghost" size="icon" onClick={() => navigate("/app/simulations")} className="text-muted-foreground hover:text-foreground hover:bg-accent">
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
@@ -398,23 +459,29 @@ const Simulation = () => {
           )}
         </div>
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="sm" onClick={() => navigate("/community")} className="text-muted-foreground hover:text-primary hover:bg-accent text-xs hidden sm:flex">
+          <Button variant="ghost" size="sm" onClick={() => navigate("/app/community")} className="text-muted-foreground hover:text-primary hover:bg-accent text-xs hidden sm:flex">
             <MessageSquare className="h-4 w-4 mr-1" /> Discuss
           </Button>
+          {isPatientMonitor && <Button variant="outline" size="sm" onClick={openPrompt} className="text-xs h-8 mr-1">
+            <NotebookPen className="h-4 w-4 mr-1" /> Log to notebook
+          </Button>}
           <Button variant="ghost" size="sm" onClick={() => setShareOpen(true)} className="text-muted-foreground hover:text-primary hover:bg-accent text-xs hidden sm:flex">
             <Share2 className="h-4 w-4 mr-1" /> Share
           </Button>
-          <Button variant="ghost" size="icon" onClick={() => setIsPlaying(!isPlaying)} className="text-muted-foreground hover:bg-accent">
+          {isPatientMonitor && <>
+          <Button variant="ghost" size="icon" onClick={() => setIsPlaying(!isPlaying)} className="text-muted-foreground hover:bg-accent" aria-label={isPlaying ? "Pause" : "Play"}>
             {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
           </Button>
-          <Button variant="ghost" size="icon" className="text-muted-foreground hover:bg-accent"
+          <Button variant="ghost" size="icon" className="text-muted-foreground hover:bg-accent" aria-label="Reset"
             onClick={() => { setScenario("normal"); setHr([72]); setRr([16]); setSpo2([98]); setSbp([120]); setNoise([6]); }}>
             <RotateCcw className="h-4 w-4" />
           </Button>
+          </>}
         </div>
       </header>
 
-      {!isPatientMonitor && <ComingSoon deviceName={deviceName} onBack={() => navigate("/simulation")} />}
+      {device?.embed === "dvxr" && <DvxrSimulation slug={device.slug} deviceName={deviceName} />}
+      {!isPatientMonitor && !device?.embed && <ComingSoon deviceName={deviceName} onBack={() => navigate("/app/simulations")} />}
       {isPatientMonitor && (<>
 
       {/* Version tabs - open detailed modal on click */}
@@ -750,6 +817,7 @@ const Simulation = () => {
           )}
         </DialogContent>
       </Dialog>
+      {notebookPrompt}
     </div>
   );
 };
@@ -884,9 +952,10 @@ const ComingSoon = ({ deviceName, onBack }: { deviceName: string; onBack: () => 
         <Button variant="outline" size="sm" className="border-border" onClick={onBack}>
           Back to catalog
         </Button>
-        <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90"
-          onClick={() => (window.location.href = "/simulation/patient-monitor")}>
-          Open Patient Monitor <ArrowRight className="h-3.5 w-3.5 ml-1" />
+        <Button size="sm" asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
+          <Link to="/app/simulations/patient-monitor">
+            Open Patient Monitor <ArrowRight className="h-3.5 w-3.5 ml-1" />
+          </Link>
         </Button>
       </div>
     </div>

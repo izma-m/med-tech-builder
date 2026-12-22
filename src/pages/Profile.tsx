@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useSettings } from "@/lib/settings";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft, MapPin, Link2, Calendar, UserPlus, MessageSquare,
@@ -50,6 +51,7 @@ const badges = [
 ];
 
 const Profile = () => {
+  const me = useSettings();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("projects");
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
@@ -67,7 +69,7 @@ const Profile = () => {
 
   const onMessage = () => {
     if (isConnected) {
-      navigate("/community");
+      navigate("/app/community");
       toast.success("Opening direct message…");
     } else {
       toast.error("Please send a connection request first before sending a message.");
@@ -77,7 +79,7 @@ const Profile = () => {
   return (
     <div className="min-h-screen bg-background notebook-grid">
       <header className="h-14 border-b border-border bg-card/80 backdrop-blur-sm flex items-center px-4 sticky top-0 z-10">
-        <Button variant="ghost" size="icon" onClick={() => navigate("/dashboard")} className="text-muted-foreground hover:bg-accent mr-3">
+        <Button variant="ghost" size="icon" onClick={() => navigate("/app")} className="text-muted-foreground hover:bg-accent mr-3">
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <p className="accent-italic text-[11px] text-muted-foreground leading-none">My Profile</p>
@@ -104,7 +106,7 @@ const Profile = () => {
                 </button>
                 <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onAvatar} />
                 <div>
-                  <h2 className="text-xl text-foreground font-medium">Jane Doe</h2>
+                  <h2 className="text-xl text-foreground font-medium">{me.name}</h2>
                   <p className="accent-italic text-sm text-primary mt-0.5">Biomedical Engineering Student</p>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1"><MapPin className="h-3 w-3" /> Ziauddin University</span>

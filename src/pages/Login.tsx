@@ -11,7 +11,7 @@ const Login = () => {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    navigate("/dashboard");
+    navigate("/app");
   };
 
   return (
@@ -21,7 +21,7 @@ const Login = () => {
         <div className="bg-card border border-border rounded-md p-10">
           <div className="text-center mb-8">
             <p className="accent-italic text-primary text-sm tracking-wide mb-1">Lab Notebook · v1</p>
-            <h1 className="text-3xl text-foreground font-medium">Sim-ie</h1>
+            <h1 className="text-3xl text-foreground font-medium">simie</h1>
             <div className="w-12 h-px bg-border mx-auto mt-3" />
           </div>
 
@@ -30,7 +30,7 @@ const Login = () => {
 
           <form onSubmit={handleLogin} className="space-y-6">
             <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5 block">Email</label>
+              <label className="text-sm text-muted-foreground mb-1.5 block">Email</label>
               <Input
                 type="email"
                 placeholder="you@university.edu"
@@ -40,7 +40,7 @@ const Login = () => {
               />
             </div>
             <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5 block">Password</label>
+              <label className="text-sm text-muted-foreground mb-1.5 block">Password</label>
               <Input
                 type="password"
                 placeholder="••••••••"

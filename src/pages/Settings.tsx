@@ -1,80 +1,85 @@
-import { useNavigate } from "react-router-dom";
-import { ArrowLeft, User, Moon, BookOpen } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
-import { useState } from "react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { settings, useSettings, usePloSet } from "@/lib/settings";
+
+const YEARS = Array.from({ length: 10 }, (_, i) => new Date().getFullYear() + 1 - i);
+
+const Row = ({ label, hint, children, htmlFor }: { label: string; hint?: string; children: React.ReactNode; htmlFor?: string }) => (
+  <div className="flex items-center justify-between gap-6 py-3">
+    <div>
+      <label htmlFor={htmlFor} className="text-sm text-foreground">{label}</label>
+      {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
+    </div>
+    {children}
+  </div>
+);
 
 const SettingsPage = () => {
-  const navigate = useNavigate();
-  const [darkMode, setDarkMode] = useState(false);
+  const s = useSettings();
+  const ploSet = usePloSet();
 
   return (
-    <div className="min-h-screen bg-background notebook-grid">
-      <header className="h-14 border-b border-border bg-card flex items-center px-4">
-        <Button variant="ghost" size="icon" onClick={() => navigate("/dashboard")} className="text-muted-foreground hover:bg-accent">
-          <ArrowLeft className="h-5 w-5" />
-        </Button>
-        <div className="ml-3">
-          <p className="accent-italic text-[11px] text-muted-foreground leading-none">Preferences</p>
-          <h1 className="text-sm text-foreground font-medium leading-tight mt-0.5">Settings</h1>
-        </div>
+    <div className="min-h-full notebook-grid">
+      <header className="border-b border-border bg-background/85 backdrop-blur-sm px-6 md:px-8 py-5">
+        <h1 className="text-3xl text-foreground">Settings</h1>
+        <p className="text-sm text-muted-foreground mt-1">Changes save as you make them.</p>
       </header>
 
-      <main className="max-w-xl mx-auto p-8 space-y-6">
-        <section className="paper-card p-6 space-y-5">
-          <div>
-            <p className="accent-italic text-sm text-primary flex items-center gap-2"><User className="h-3.5 w-3.5" /> Profile</p>
-            <div className="w-8 h-px bg-border mt-2" />
-          </div>
-          <div className="space-y-4">
-            <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5 block">Full Name</label>
-              <Input defaultValue="Jane Doe" className="field-underline" />
-            </div>
-            <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5 block">Email</label>
-              <Input defaultValue="jane@university.edu" className="field-underline" />
-            </div>
-          </div>
-        </section>
-
-        <section className="paper-card p-6 space-y-4">
-          <div>
-            <p className="accent-italic text-sm text-primary flex items-center gap-2"><Moon className="h-3.5 w-3.5" /> Appearance</p>
-            <div className="w-8 h-px bg-border mt-2" />
-          </div>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-foreground">Dark mode</p>
-              <p className="text-xs text-muted-foreground">Default is light notebook theme</p>
-            </div>
-            <Switch checked={darkMode} onCheckedChange={setDarkMode} />
+      <main className="p-6 md:p-8 max-w-2xl space-y-6">
+        <section className="paper-card p-6" aria-labelledby="profile-h">
+          <h2 id="profile-h" className="text-lg text-foreground mb-2">Profile</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {([
+              ["name", "Full name", "Jane Doe"],
+              ["email", "Email", "you@university.edu"],
+              ["university", "University", "e.g. NED University"],
+              ["department", "Department", "Biomedical Engineering"],
+            ] as const).map(([k, label, ph]) => (
+              <div key={k}>
+                <label htmlFor={`s-${k}`} className="text-xs text-muted-foreground">{label}</label>
+                <Input
+                  id={`s-${k}`}
+                  value={s[k]}
+                  placeholder={ph}
+                  onChange={(e) => settings.set({ [k]: e.target.value })}
+                  className="field-underline text-sm"
+                />
+              </div>
+            ))}
           </div>
         </section>
 
-        <section className="paper-card p-6 space-y-4">
-          <div>
-            <p className="accent-italic text-sm text-primary flex items-center gap-2"><BookOpen className="h-3.5 w-3.5" /> Learning</p>
-            <div className="w-8 h-px bg-border mt-2" />
-          </div>
-          <div className="flex items-center justify-between">
-            <span className="text-sm text-foreground">Show code examples</span>
-            <Switch defaultChecked />
-          </div>
-          <div className="flex items-center justify-between">
-            <span className="text-sm text-foreground">Auto-play simulations</span>
-            <Switch defaultChecked />
-          </div>
-          <div className="flex items-center justify-between">
-            <span className="text-sm text-foreground">Show notebook grid</span>
-            <Switch defaultChecked />
+        <section className="paper-card p-6" aria-labelledby="ob-h">
+          <h2 id="ob-h" className="text-lg text-foreground">Outcome-based education</h2>
+          <div className="divide-y divide-border">
+            <Row
+              label="Batch year"
+              hint={ploSet === "B" ? "Uses PEC's 11 PLOs (batch 2025 onwards)" : "Uses PEC's 12 PLOs (batches up to 2024)"}
+            >
+              <Select value={String(s.batchYear)} onValueChange={(v) => settings.set({ batchYear: Number(v) })}>
+                <SelectTrigger className="w-28 h-8 text-sm" aria-label="Batch year"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {YEARS.map((y) => (
+                    <SelectItem key={y} value={String(y)}>{y}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Row>
+            <Row label="Notebook prompts" hint="Offer to start an entry when you leave a simulation or circuit" htmlFor="s-prompts">
+              <Switch id="s-prompts" checked={s.notebookPrompts} onCheckedChange={(v) => settings.set({ notebookPrompts: v })} />
+            </Row>
           </div>
         </section>
 
-        <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
-          Save Changes
-        </Button>
+        <section className="paper-card p-6" aria-labelledby="ap-h">
+          <h2 id="ap-h" className="text-lg text-foreground">Appearance</h2>
+          <div className="divide-y divide-border">
+            <Row label="Night notebook" hint="Dark paper, pale ink" htmlFor="s-dark">
+              <Switch id="s-dark" checked={s.theme === "dark"} onCheckedChange={(v) => settings.set({ theme: v ? "dark" : "light" })} />
+            </Row>
+          </div>
+        </section>
       </main>
     </div>
   );
