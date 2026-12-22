@@ -12,9 +12,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Calibri", "Segoe UI", "system-ui", "sans-serif"],
-        accent: ["Cambria Math", "Cambria", "Georgia", "serif"],
-        mono: ["Consolas", "JetBrains Mono", "ui-monospace", "monospace"],
+        sans: ["Manrope Variable", "Manrope", "system-ui", "sans-serif"],
+        accent: ["Fraunces Variable", "Fraunces", "Georgia", "serif"],
+        mono: ["JetBrains Mono", "SFMono-Regular", "Consolas", "ui-monospace", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -64,6 +64,10 @@ export default {
           DEFAULT: "hsl(var(--sage))",
           light: "hsl(var(--sage-light))",
           tint: "hsl(var(--sage-tint))",
+        },
+        blue: {
+          DEFAULT: "hsl(var(--blue))",
+          tint: "hsl(var(--blue-tint))",
         },
         ink: {
           DEFAULT: "hsl(var(--ink))",

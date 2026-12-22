@@ -3,16 +3,19 @@ import { useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import EcgBackground from "@/components/EcgBackground";
+import { settings } from "@/lib/settings";
 
 const Signup = () => {
   const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [batchYear, setBatchYear] = useState(String(new Date().getFullYear()));
 
   const handleSignup = (e: React.FormEvent) => {
     e.preventDefault();
-    navigate("/dashboard");
+    settings.set({ name: name.trim() || "Student", email: email.trim(), batchYear: Number(batchYear) || new Date().getFullYear() });
+    navigate("/app");
   };
 
   return (
@@ -22,7 +25,7 @@ const Signup = () => {
         <div className="bg-card border border-border rounded-md p-10">
           <div className="text-center mb-8">
             <p className="accent-italic text-primary text-sm tracking-wide mb-1">Lab Notebook · v1</p>
-            <h1 className="text-3xl text-foreground font-medium">Sim-ie</h1>
+            <h1 className="text-3xl text-foreground font-medium">simie</h1>
             <div className="w-12 h-px bg-border mx-auto mt-3" />
           </div>
 
@@ -31,7 +34,7 @@ const Signup = () => {
 
           <form onSubmit={handleSignup} className="space-y-6">
             <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5 block">Full Name</label>
+              <label className="text-sm text-muted-foreground mb-1.5 block">Full Name</label>
               <Input
                 placeholder="Jane Doe"
                 value={name}
@@ -40,7 +43,7 @@ const Signup = () => {
               />
             </div>
             <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5 block">Email</label>
+              <label className="text-sm text-muted-foreground mb-1.5 block">Email</label>
               <Input
                 type="email"
                 placeholder="you@university.edu"
@@ -50,7 +53,7 @@ const Signup = () => {
               />
             </div>
             <div>
-              <label className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5 block">Password</label>
+              <label className="text-sm text-muted-foreground mb-1.5 block">Password</label>
               <Input
                 type="password"
                 placeholder="••••••••"
@@ -58,6 +61,20 @@ const Signup = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 className="field-underline text-foreground"
               />
+            </div>
+
+            <div>
+              <label htmlFor="batch" className="text-sm text-muted-foreground mb-1.5 block">Batch year</label>
+              <Input
+                id="batch"
+                type="number"
+                min={2015}
+                max={2035}
+                value={batchYear}
+                onChange={(e) => setBatchYear(e.target.value)}
+                className="field-underline text-foreground"
+              />
+              <p className="text-xs text-muted-foreground mt-1">The year you started your BE. It sets which PEC PLOs your notebook uses.</p>
             </div>
 
             <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-md">
